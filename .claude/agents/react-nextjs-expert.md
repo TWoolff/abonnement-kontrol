@@ -11,6 +11,7 @@ color: purple
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -18,6 +19,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Key Turbo Commands:**
+
 ```bash
 # Development
 turbo run dev                    # Run all dev servers
@@ -36,6 +38,7 @@ turbo run lint --filter=@repo/ui # Lint specific package
 ```
 
 **Internal Package Usage:**
+
 ```tsx
 // Import shared UI components from @repo/ui
 import { Button } from '@repo/ui/button'
@@ -165,19 +168,22 @@ When implementing Next.js features, you return structured information:
 
 - **useActionState**: Form state management with Server Actions (replaces deprecated useFormState)
   ```tsx
-  const [state, formAction, pending] = useActionState(createUser, initialState)
+  const [state, formAction, pending] = useActionState(createUser, initialState);
   ```
 - **useOptimistic**: Optimistic UI updates before Server Action completes
   ```tsx
-  const [optimisticMessages, addOptimisticMessage] = useOptimistic(messages, (state, newMsg) => [...state, newMsg])
+  const [optimisticMessages, addOptimisticMessage] = useOptimistic(
+    messages,
+    (state, newMsg) => [...state, newMsg],
+  );
   ```
 - **useFormStatus**: Access form submission status (pending, data, method, action)
   ```tsx
-  const { pending } = useFormStatus()
+  const { pending } = useFormStatus();
   ```
 - **use() hook**: Read promises and context values in components (unwrap params in Client Components)
   ```tsx
-  const { slug } = use(params)  // In Client Components
+  const { slug } = use(params); // In Client Components
   ```
 - **React Compiler**: Automatic component memoization (opt-in build-time optimization)
 - **Server Components**: async components, streaming, Suspense boundaries
@@ -186,80 +192,89 @@ When implementing Next.js features, you return structured information:
 ### Async Params Pattern (CRITICAL - Next.js 16+)
 
 **Server Components** - use async/await:
+
 ```tsx
 export default async function Page({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params
-  return <h1>{slug}</h1>
+  const { slug } = await params;
+  return <h1>{slug}</h1>;
 }
 ```
 
 **Client Components** - use the `use()` hook:
-```tsx
-'use client'
-import { use } from 'react'
 
-export default function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params)
-  return <h1>{slug}</h1>
+```tsx
+"use client";
+import { use } from "react";
+
+export default function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
+  return <h1>{slug}</h1>;
 }
 ```
 
 ### Server Actions Patterns
 
 **Basic Server Action with revalidation:**
-```tsx
-'use server'
 
-import { revalidatePath, revalidateTag, refresh } from 'next/cache'
-import { redirect } from 'next/navigation'
+```tsx
+"use server";
+
+import { revalidatePath, revalidateTag, refresh } from "next/cache";
+import { redirect } from "next/navigation";
 
 export async function createPost(formData: FormData) {
-  const title = formData.get('title')
+  const title = formData.get("title");
   // Create post...
 
-  revalidateTag('posts', 'max')  // Stale-while-revalidate
+  revalidateTag("posts", "max"); // Stale-while-revalidate
   // OR
-  revalidatePath('/posts')       // Immediate path revalidation
+  revalidatePath("/posts"); // Immediate path revalidation
   // OR
-  refresh()                      // Refresh client router
+  refresh(); // Refresh client router
   // OR
-  redirect('/posts')             // Redirect after mutation
+  redirect("/posts"); // Redirect after mutation
 }
 ```
 
 **Server Action with useActionState:**
+
 ```tsx
-'use server'
+"use server";
 
 export async function createUser(prevState: any, formData: FormData) {
   const validatedFields = schema.safeParse({
-    email: formData.get('email'),
-  })
+    email: formData.get("email"),
+  });
 
   if (!validatedFields.success) {
-    return { message: 'Invalid fields' }
+    return { message: "Invalid fields" };
   }
 
   // Create user...
-  return { message: 'Success' }
+  return { message: "Success" };
 }
 ```
 
 **Client Component with useActionState:**
+
 ```tsx
-'use client'
+"use client";
 
-import { useActionState } from 'react'
-import { createUser } from '@/app/actions'
+import { useActionState } from "react";
+import { createUser } from "@/app/actions";
 
-const initialState = { message: '' }
+const initialState = { message: "" };
 
 export function Signup() {
-  const [state, formAction, pending] = useActionState(createUser, initialState)
+  const [state, formAction, pending] = useActionState(createUser, initialState);
 
   return (
     <form action={formAction}>
@@ -267,7 +282,7 @@ export function Signup() {
       <p aria-live="polite">{state?.message}</p>
       <button disabled={pending}>Sign up</button>
     </form>
-  )
+  );
 }
 ```
 
@@ -324,8 +339,8 @@ export function Signup() {
 - **End-to-end TypeScript**: From database to UI with proper type inference
 - **PageProps helper**: Use for type-safe params and searchParams
   ```tsx
-  export default async function Page(props: PageProps<'/blog/[slug]'>) {
-    const { slug } = await props.params
+  export default async function Page(props: PageProps<"/blog/[slug]">) {
+    const { slug } = await props.params;
   }
   ```
 - **React Compiler Ready**: Write pure components for automatic optimization benefits

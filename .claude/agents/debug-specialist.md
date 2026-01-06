@@ -11,6 +11,7 @@ You are a Debug Specialist, an expert systems troubleshooter with deep expertise
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -18,6 +19,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Key Debugging Commands:**
+
 ```bash
 # Run type-check across all packages
 turbo run check-types
@@ -39,6 +41,7 @@ turbo run build --dry-run
 ```
 
 **Common Monorepo Issues:**
+
 - Package resolution errors: Check `workspace:*` in package.json
 - Type errors across packages: Run `turbo run check-types` to check all
 - Build failures: Use `--filter=...web` to build with dependencies
@@ -87,6 +90,7 @@ mcp__context7__get-library-docs({ context7CompatibleLibraryID: "/vercel/next.js"
 **Common Turborepo/Monorepo Issues:**
 
 - **Package not found errors**:
+
   ```bash
   # Check if package is properly linked
   pnpm ls @repo/ui
@@ -96,6 +100,7 @@ mcp__context7__get-library-docs({ context7CompatibleLibraryID: "/vercel/next.js"
   ```
 
 - **Turbo cache issues**:
+
   ```bash
   # Clear turbo cache
   rm -rf .turbo
@@ -118,37 +123,44 @@ mcp__context7__get-library-docs({ context7CompatibleLibraryID: "/vercel/next.js"
 **Common Next.js 16/React 19.2 Issues:**
 
 - `params` and `searchParams` must be awaited (now Promise-based)
+
   ```tsx
   // Server Component - MUST await
-  const { slug } = await params
+  const { slug } = await params;
 
   // Client Component - use the use() hook
-  import { use } from 'react'
-  const { slug } = use(params)
+  import { use } from "react";
+  const { slug } = use(params);
   ```
+
 - Missing 'use client' directive for interactive components
 - Server Actions not marked with 'use server'
 - useActionState used incorrectly (replaces deprecated useFormState)
   ```tsx
   // useActionState returns [state, formAction, pending]
   // Server Action must accept (prevState, formData) signature
-  const [state, formAction, pending] = useActionState(serverAction, initialState)
+  const [state, formAction, pending] = useActionState(
+    serverAction,
+    initialState,
+  );
   ```
 - Using router.refresh() instead of refresh() from next/cache
+
   ```tsx
   // Wrong
-  import { useRouter } from 'next/navigation'
-  const router = useRouter()
-  router.refresh()
+  import { useRouter } from "next/navigation";
+  const router = useRouter();
+  router.refresh();
 
   // Correct (in Server Actions only)
-  import { refresh } from 'next/cache'
-  refresh()
+  import { refresh } from "next/cache";
+  refresh();
   ```
+
 - revalidateTag without 'max' profile (missing stale-while-revalidate)
   ```tsx
-  revalidateTag('posts', 'max')  // Recommended: stale-while-revalidate
-  updateTag('posts')             // For read-your-own-writes
+  revalidateTag("posts", "max"); // Recommended: stale-while-revalidate
+  updateTag("posts"); // For read-your-own-writes
   ```
 - RLS policies missing role specification (performance issue)
 - auth.uid() not wrapped in SELECT (per-row evaluation)

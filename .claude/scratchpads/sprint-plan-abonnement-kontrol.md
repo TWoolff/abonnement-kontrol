@@ -1,4 +1,5 @@
 # Sprint Plan
+
 ## Abonnement Kontrol — Development Roadmap
 
 **Total Estimated Hours:** 60-80 hours (MVP)  
@@ -14,20 +15,21 @@
 
 ### Tasks
 
-| Task | Time | Priority |
-|------|------|----------|
-| Register domain (e.g., abonnementkontrol.dk or afmeld.dk) | 15 min | P0 |
-| Create GitHub repository | 10 min | P0 |
-| Set up Hetzner account + provision VPS (CX21) | 30 min | P0 |
-| Install Coolify on VPS | 30 min | P0 |
-| Sign up for Resend (email) | 10 min | P0 |
-| Sign up for Partner-Ads as publisher | 15 min | P0 |
-| Sign up for Adtraction as publisher | 15 min | P0 |
-| Apply to affiliate programs (Findforsikring, Cover, mobile providers) | 30 min | P0 |
-| Set up Google Cloud Console for OAuth | 20 min | P1 |
-| Set up Apple Developer for Sign-In (optional, can defer) | 45 min | P2 |
+| Task                                                                  | Time   | Priority |
+| --------------------------------------------------------------------- | ------ | -------- |
+| Register domain (e.g., abonnementkontrol.dk or afmeld.dk)             | 15 min | P0       |
+| Create GitHub repository                                              | 10 min | P0       |
+| Set up Hetzner account + provision VPS (CX21)                         | 30 min | P0       |
+| Install Coolify on VPS                                                | 30 min | P0       |
+| Sign up for Resend (email)                                            | 10 min | P0       |
+| Sign up for Partner-Ads as publisher                                  | 15 min | P0       |
+| Sign up for Adtraction as publisher                                   | 15 min | P0       |
+| Apply to affiliate programs (Findforsikring, Cover, mobile providers) | 30 min | P0       |
+| Set up Google Cloud Console for OAuth                                 | 20 min | P1       |
+| Set up Apple Developer for Sign-In (optional, can defer)              | 45 min | P2       |
 
 ### Deliverables
+
 - [ ] Domain registered and DNS pointing to Hetzner
 - [ ] Coolify running and accessible
 - [ ] Affiliate network applications submitted
@@ -42,18 +44,18 @@
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Initialize Next.js 16 project | 30 min | `npx create-next-app@latest`, TypeScript, Tailwind, App Router |
-| Set up project structure | 30 min | Folders for actions, components, lib, etc. |
-| Configure Tailwind + base styles | 30 min | Colors, fonts, basic design tokens |
-| Set up Drizzle ORM + schema | 1.5 hr | Connection config, initial schema file |
-| Create database schema | 2 hr | Users, subscriptions, providers, affiliate tables |
-| Run initial migration | 30 min | Push schema to Coolify PostgreSQL |
-| Configure NextAuth.js v5 | 2 hr | Google OAuth, email/password, session handling |
-| Create auth pages | 1.5 hr | Login, register, forgot password UI |
-| Set up Coolify deployment | 1 hr | Connect GitHub, configure env vars, test deploy |
-| Configure middleware | 30 min | Protected routes, redirect logic |
+| Task                             | Time   | Details                                                        |
+| -------------------------------- | ------ | -------------------------------------------------------------- |
+| Initialize Next.js 16 project    | 30 min | `npx create-next-app@latest`, TypeScript, Tailwind, App Router |
+| Set up project structure         | 30 min | Folders for actions, components, lib, etc.                     |
+| Configure Tailwind + base styles | 30 min | Colors, fonts, basic design tokens                             |
+| Set up Drizzle ORM + schema      | 1.5 hr | Connection config, initial schema file                         |
+| Create database schema           | 2 hr   | Users, subscriptions, providers, affiliate tables              |
+| Run initial migration            | 30 min | Push schema to Coolify PostgreSQL                              |
+| Configure NextAuth.js v5         | 2 hr   | Google OAuth, email/password, session handling                 |
+| Create auth pages                | 1.5 hr | Login, register, forgot password UI                            |
+| Set up Coolify deployment        | 1 hr   | Connect GitHub, configure env vars, test deploy                |
+| Configure middleware             | 30 min | Protected routes, redirect logic                               |
 
 ### Database Schema (Sprint 1)
 
@@ -147,6 +149,7 @@ CREATE TABLE reminder_settings (
 ```
 
 ### Deliverables
+
 - [ ] Next.js app running locally
 - [ ] Database schema migrated
 - [ ] Auth working (Google + email/password)
@@ -154,6 +157,7 @@ CREATE TABLE reminder_settings (
 - [ ] Protected dashboard route accessible after login
 
 ### Definition of Done
+
 User can register, log in with Google or email, and see a protected dashboard page.
 
 ---
@@ -165,81 +169,81 @@ User can register, log in with Google or email, and see a protected dashboard pa
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Create subscription server actions | 2 hr | create, update, delete, list |
-| Build "Add Subscription" form | 2 hr | All fields, validation with Zod |
-| Build subscription list component | 1.5 hr | Table/cards with sorting |
-| Build subscription detail view | 1 hr | Full info, edit mode |
-| Build dashboard overview | 2 hr | Total spend (monthly/yearly), category breakdown |
-| Add category management | 1 hr | Predefined categories, icons |
-| Build subscription edit/delete flows | 1 hr | Confirmation modals, optimistic updates |
-| Add empty states | 30 min | First-time user experience |
+| Task                                 | Time   | Details                                          |
+| ------------------------------------ | ------ | ------------------------------------------------ |
+| Create subscription server actions   | 2 hr   | create, update, delete, list                     |
+| Build "Add Subscription" form        | 2 hr   | All fields, validation with Zod                  |
+| Build subscription list component    | 1.5 hr | Table/cards with sorting                         |
+| Build subscription detail view       | 1 hr   | Full info, edit mode                             |
+| Build dashboard overview             | 2 hr   | Total spend (monthly/yearly), category breakdown |
+| Add category management              | 1 hr   | Predefined categories, icons                     |
+| Build subscription edit/delete flows | 1 hr   | Confirmation modals, optimistic updates          |
+| Add empty states                     | 30 min | First-time user experience                       |
 
 ### Server Actions (Sprint 2)
 
 ```typescript
 // app/actions/subscriptions.ts
-'use server'
+"use server";
 
-import { auth } from '@/auth'
-import { db } from '@/lib/db'
-import { subscriptions } from '@/lib/schema'
-import { revalidatePath } from 'next/cache'
-import { z } from 'zod'
+import { auth } from "@/auth";
+import { db } from "@/lib/db";
+import { subscriptions } from "@/lib/schema";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 const subscriptionSchema = z.object({
   name: z.string().min(1).max(255),
   price: z.number().positive(),
-  billingCycle: z.enum(['monthly', 'quarterly', 'yearly']),
+  billingCycle: z.enum(["monthly", "quarterly", "yearly"]),
   nextBillingDate: z.string().optional(),
   bindingEndDate: z.string().optional(),
   noticePeriodDays: z.number().default(30),
   category: z.string(),
   paymentMethod: z.string().optional(),
   notes: z.string().optional(),
-})
+});
 
 export async function createSubscription(formData: FormData) {
-  const session = await auth()
-  if (!session?.user?.id) throw new Error('Unauthorized')
-  
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
   const data = subscriptionSchema.parse({
-    name: formData.get('name'),
-    price: parseFloat(formData.get('price') as string),
-    billingCycle: formData.get('billingCycle'),
+    name: formData.get("name"),
+    price: parseFloat(formData.get("price") as string),
+    billingCycle: formData.get("billingCycle"),
     // ... etc
-  })
-  
+  });
+
   await db.insert(subscriptions).values({
     ...data,
     userId: session.user.id,
-  })
-  
-  revalidatePath('/dashboard')
+  });
+
+  revalidatePath("/dashboard");
 }
 
 export async function getUserSubscriptions() {
-  const session = await auth()
-  if (!session?.user?.id) return []
-  
+  const session = await auth();
+  if (!session?.user?.id) return [];
+
   return db.query.subscriptions.findMany({
     where: eq(subscriptions.userId, session.user.id),
     orderBy: desc(subscriptions.createdAt),
-  })
+  });
 }
 
 export async function deleteSubscription(id: string) {
-  const session = await auth()
-  if (!session?.user?.id) throw new Error('Unauthorized')
-  
-  await db.delete(subscriptions)
-    .where(and(
-      eq(subscriptions.id, id),
-      eq(subscriptions.userId, session.user.id)
-    ))
-  
-  revalidatePath('/dashboard')
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
+  await db
+    .delete(subscriptions)
+    .where(
+      and(eq(subscriptions.id, id), eq(subscriptions.userId, session.user.id)),
+    );
+
+  revalidatePath("/dashboard");
 }
 ```
 
@@ -266,6 +270,7 @@ components/
 ```
 
 ### Deliverables
+
 - [ ] Add subscription form working
 - [ ] Subscription list displaying all user subscriptions
 - [ ] Edit and delete functionality
@@ -273,6 +278,7 @@ components/
 - [ ] Category breakdown chart or list
 
 ### Definition of Done
+
 User can add, view, edit, and delete subscriptions. Dashboard shows accurate spend totals.
 
 ---
@@ -284,70 +290,70 @@ User can add, view, edit, and delete subscriptions. Dashboard shows accurate spe
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Seed affiliate partners data | 1 hr | Add Findforsikring, Cover, mobile providers |
-| Create affiliate recommendation component | 2 hr | Shows alternatives based on category |
-| Build affiliate click tracking | 1.5 hr | Server action to log clicks |
-| Add recommendations to subscription detail | 1 hr | "Billigere alternativer" section |
-| Add dashboard savings widget | 1.5 hr | "Spar penge" card with top opportunities |
-| Build post-add recommendation modal | 1 hr | Show after adding subscription in supported category |
-| Add affiliate disclosure component | 30 min | Compliant disclosure text |
-| Create admin affiliate stats view | 1.5 hr | Simple page showing clicks, partners |
+| Task                                       | Time   | Details                                              |
+| ------------------------------------------ | ------ | ---------------------------------------------------- |
+| Seed affiliate partners data               | 1 hr   | Add Findforsikring, Cover, mobile providers          |
+| Create affiliate recommendation component  | 2 hr   | Shows alternatives based on category                 |
+| Build affiliate click tracking             | 1.5 hr | Server action to log clicks                          |
+| Add recommendations to subscription detail | 1 hr   | "Billigere alternativer" section                     |
+| Add dashboard savings widget               | 1.5 hr | "Spar penge" card with top opportunities             |
+| Build post-add recommendation modal        | 1 hr   | Show after adding subscription in supported category |
+| Add affiliate disclosure component         | 30 min | Compliant disclosure text                            |
+| Create admin affiliate stats view          | 1.5 hr | Simple page showing clicks, partners                 |
 
 ### Affiliate Recommendation Logic
 
 ```typescript
 // app/actions/affiliates.ts
-'use server'
+"use server";
 
-import { db } from '@/lib/db'
-import { affiliatePartners, affiliateClicks } from '@/lib/schema'
+import { db } from "@/lib/db";
+import { affiliatePartners, affiliateClicks } from "@/lib/schema";
 
 export async function getRecommendationsForCategory(category: string) {
   // Map subscription categories to affiliate categories
   const categoryMap: Record<string, string[]> = {
-    'insurance': ['insurance'],
-    'car_insurance': ['insurance'],
-    'home_insurance': ['insurance'],
-    'mobile': ['mobile'],
-    'telecom': ['mobile', 'broadband'],
-    'internet': ['broadband'],
-    'broadband': ['broadband'],
-  }
-  
-  const affiliateCategories = categoryMap[category.toLowerCase()] || []
-  
-  if (affiliateCategories.length === 0) return []
-  
+    insurance: ["insurance"],
+    car_insurance: ["insurance"],
+    home_insurance: ["insurance"],
+    mobile: ["mobile"],
+    telecom: ["mobile", "broadband"],
+    internet: ["broadband"],
+    broadband: ["broadband"],
+  };
+
+  const affiliateCategories = categoryMap[category.toLowerCase()] || [];
+
+  if (affiliateCategories.length === 0) return [];
+
   return db.query.affiliatePartners.findMany({
     where: and(
       inArray(affiliatePartners.category, affiliateCategories),
-      eq(affiliatePartners.isActive, true)
+      eq(affiliatePartners.isActive, true),
     ),
     orderBy: desc(affiliatePartners.priority),
     limit: 3,
-  })
+  });
 }
 
 export async function trackAffiliateClick(
-  partnerId: string, 
-  subscriptionId?: string
+  partnerId: string,
+  subscriptionId?: string,
 ) {
-  const session = await auth()
-  
+  const session = await auth();
+
   await db.insert(affiliateClicks).values({
     userId: session?.user?.id,
     partnerId,
     subscriptionId,
-  })
-  
+  });
+
   // Return the affiliate link to redirect to
   const partner = await db.query.affiliatePartners.findFirst({
     where: eq(affiliatePartners.id, partnerId),
-  })
-  
-  return partner?.affiliateLink
+  });
+
+  return partner?.affiliateLink;
 }
 ```
 
@@ -357,32 +363,35 @@ export async function trackAffiliateClick(
 // scripts/seed-affiliates.ts
 const affiliatePartners = [
   {
-    name: 'Findforsikring.dk',
-    category: 'insurance',
-    network: 'partner_ads',
-    affiliateLink: 'https://www.partner-ads.com/dk/klikbanner.php?partnerid=XXXXX&bannerid=XXXXX',
-    commissionType: 'per_lead',
+    name: "Findforsikring.dk",
+    category: "insurance",
+    network: "partner_ads",
+    affiliateLink:
+      "https://www.partner-ads.com/dk/klikbanner.php?partnerid=XXXXX&bannerid=XXXXX",
+    commissionType: "per_lead",
     commissionAmount: 60,
-    commissionDescription: '60 kr per lead',
-    tagline: 'Få 3 gratis forsikringstilbud og spar op til 40%',
+    commissionDescription: "60 kr per lead",
+    tagline: "Få 3 gratis forsikringstilbud og spar op til 40%",
     priority: 10,
   },
   {
-    name: 'Cover Forsikring',
-    category: 'insurance',
-    network: 'partner_ads',
-    affiliateLink: 'https://www.partner-ads.com/dk/klikbanner.php?partnerid=XXXXX&bannerid=XXXXX',
-    commissionType: 'per_lead',
+    name: "Cover Forsikring",
+    category: "insurance",
+    network: "partner_ads",
+    affiliateLink:
+      "https://www.partner-ads.com/dk/klikbanner.php?partnerid=XXXXX&bannerid=XXXXX",
+    commissionType: "per_lead",
     commissionAmount: 275,
-    commissionDescription: '275 kr per lead',
-    tagline: 'Bilforsikring fra 99 kr/md',
+    commissionDescription: "275 kr per lead",
+    tagline: "Bilforsikring fra 99 kr/md",
     priority: 9,
   },
   // Add mobile, broadband partners from Adtraction
-]
+];
 ```
 
 ### Deliverables
+
 - [ ] Affiliate partners seeded in database
 - [ ] Recommendations showing on subscription detail page
 - [ ] Click tracking working
@@ -391,6 +400,7 @@ const affiliatePartners = [
 - [ ] Admin stats page (basic)
 
 ### Definition of Done
+
 User sees affiliate recommendations when viewing insurance/mobile/broadband subscriptions. Clicks are tracked in database.
 
 ---
@@ -402,16 +412,16 @@ User sees affiliate recommendations when viewing insurance/mobile/broadband subs
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Create provider list page (public) | 1.5 hr | Searchable, filterable by category |
-| Create provider detail page (public) | 2 hr | Full cancellation guide, Afmeld Score |
-| Build Afmeld Score component | 1 hr | Visual rating (1-5 stars or similar) |
-| Create admin provider management | 2 hr | Add/edit providers |
-| **Research & write 50 provider guides** | 5-7 hr | This is the big one |
-| Add provider linking in subscription form | 1 hr | Autocomplete, link to guide |
-| Add "Report outdated info" feature | 1 hr | Simple feedback form |
-| SEO optimization for guide pages | 1 hr | Meta tags, structured data |
+| Task                                      | Time   | Details                               |
+| ----------------------------------------- | ------ | ------------------------------------- |
+| Create provider list page (public)        | 1.5 hr | Searchable, filterable by category    |
+| Create provider detail page (public)      | 2 hr   | Full cancellation guide, Afmeld Score |
+| Build Afmeld Score component              | 1 hr   | Visual rating (1-5 stars or similar)  |
+| Create admin provider management          | 2 hr   | Add/edit providers                    |
+| **Research & write 50 provider guides**   | 5-7 hr | This is the big one                   |
+| Add provider linking in subscription form | 1 hr   | Autocomplete, link to guide           |
+| Add "Report outdated info" feature        | 1 hr   | Simple feedback form                  |
+| SEO optimization for guide pages          | 1 hr   | Meta tags, structured data            |
 
 ### Provider Guide Template
 
@@ -433,21 +443,24 @@ Each provider needs:
 3. [Step 3]
 
 ### Tips
+
 - [Helpful tip]
 - [Common gotcha]
 
 ### Kontakt
+
 - Website: [url]
 - Opsigelsesside: [direct link if available]
 - Email: [if needed]
 - Telefon: [if needed]
 
-*Sidst verificeret: [dato]*
+_Sidst verificeret: [dato]_
 ```
 
 ### Provider Priority List (Top 50)
 
 **Streaming (10):**
+
 1. Netflix
 2. Viaplay
 3. Disney+
@@ -459,59 +472,20 @@ Each provider needs:
 9. Audible
 10. Mofibo
 
-**Fitness (5):**
-11. Fitness World
-12. SATS
-13. PureGym
-14. Urban Sports Club
-15. Fitnessdk
+**Fitness (5):** 11. Fitness World 12. SATS 13. PureGym 14. Urban Sports Club 15. Fitnessdk
 
-**Mobile/Telecom (10):**
-16. TDC/Nuuday
-17. Telenor
-18. Telia
-19. 3 (Tre)
-20. Oister
-21. CBB Mobil
-22. Lebara
-23. Telmore
-24. Eesy
-25. Greentel
+**Mobile/Telecom (10):** 16. TDC/Nuuday 17. Telenor 18. Telia 19. 3 (Tre) 20. Oister 21. CBB Mobil 22. Lebara 23. Telmore 24. Eesy 25. Greentel
 
-**Insurance (8):**
-26. Tryg
-27. Topdanmark
-28. Alka
-29. Codan
-30. GF Forsikring
-31. IDA Forsikring
-32. Lærerstandens Brandforsikring
-33. Bauta
+**Insurance (8):** 26. Tryg 27. Topdanmark 28. Alka 29. Codan 30. GF Forsikring 31. IDA Forsikring 32. Lærerstandens Brandforsikring 33. Bauta
 
-**News/Media (6):**
-34. Politiken
-35. Berlingske
-36. Jyllands-Posten
-37. Zetland
-38. Ekstra Bladet
-39. BT
+**News/Media (6):** 34. Politiken 35. Berlingske 36. Jyllands-Posten 37. Zetland 38. Ekstra Bladet 39. BT
 
-**Software/Cloud (6):**
-40. Adobe Creative Cloud
-41. Microsoft 365
-42. Dropbox
-43. iCloud+
-44. Google One
-45. NordVPN
+**Software/Cloud (6):** 40. Adobe Creative Cloud 41. Microsoft 365 42. Dropbox 43. iCloud+ 44. Google One 45. NordVPN
 
-**Other (5):**
-46. Plusbog
-47. Saxo Premium
-48. Bookbeat
-49. PostNord Portal
-50. Betalingsservice (general guide)
+**Other (5):** 46. Plusbog 47. Saxo Premium 48. Bookbeat 49. PostNord Portal 50. Betalingsservice (general guide)
 
 ### Deliverables
+
 - [ ] Public provider list page with search
 - [ ] Individual provider guide pages
 - [ ] Afmeld Score displayed
@@ -520,6 +494,7 @@ Each provider needs:
 - [ ] SEO meta tags on all guide pages
 
 ### Definition of Done
+
 User can search for a service and find step-by-step cancellation instructions with difficulty rating.
 
 ---
@@ -531,67 +506,68 @@ User can search for a service and find step-by-step cancellation instructions wi
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Set up Resend integration | 1 hr | API client, domain verification |
-| Create email templates | 2 hr | Welcome, binding reminder, monthly summary |
-| Build reminder settings UI | 1 hr | User preferences for notifications |
-| Create reminder checking logic | 2 hr | Query subscriptions with upcoming dates |
-| Set up cron job service | 1.5 hr | External cron or Coolify service |
-| Implement binding period reminder | 1.5 hr | Email X days before binding ends |
-| Implement monthly summary email | 1.5 hr | Overview of upcoming charges |
-| Add email preview in admin | 30 min | Test email sending |
+| Task                              | Time   | Details                                    |
+| --------------------------------- | ------ | ------------------------------------------ |
+| Set up Resend integration         | 1 hr   | API client, domain verification            |
+| Create email templates            | 2 hr   | Welcome, binding reminder, monthly summary |
+| Build reminder settings UI        | 1 hr   | User preferences for notifications         |
+| Create reminder checking logic    | 2 hr   | Query subscriptions with upcoming dates    |
+| Set up cron job service           | 1.5 hr | External cron or Coolify service           |
+| Implement binding period reminder | 1.5 hr | Email X days before binding ends           |
+| Implement monthly summary email   | 1.5 hr | Overview of upcoming charges               |
+| Add email preview in admin        | 30 min | Test email sending                         |
 
 ### Email Templates
 
 ```typescript
 // lib/email/templates.ts
-import { Resend } from 'resend'
+import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendBindingReminder(
   to: string,
   userName: string,
   subscription: {
-    name: string
-    bindingEndDate: Date
-    cancelUrl?: string
-  }
+    name: string;
+    bindingEndDate: Date;
+    cancelUrl?: string;
+  },
 ) {
   const daysLeft = Math.ceil(
-    (subscription.bindingEndDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-  )
-  
+    (subscription.bindingEndDate.getTime() - Date.now()) /
+      (1000 * 60 * 60 * 24),
+  );
+
   await resend.emails.send({
-    from: 'Abonnement Kontrol <noreply@abonnementkontrol.dk>',
+    from: "Abonnement Kontrol <noreply@abonnementkontrol.dk>",
     to,
     subject: `⏰ Din bindingsperiode udløber snart: ${subscription.name}`,
     html: `
       <h2>Hej ${userName},</h2>
       <p>Din bindingsperiode hos <strong>${subscription.name}</strong> udløber om <strong>${daysLeft} dage</strong>.</p>
-      <p>Hvis du vil opsige, skal du gøre det inden ${subscription.bindingEndDate.toLocaleDateString('da-DK')}.</p>
-      ${subscription.cancelUrl ? `<p><a href="${subscription.cancelUrl}">Se opsigelsesguide →</a></p>` : ''}
+      <p>Hvis du vil opsige, skal du gøre det inden ${subscription.bindingEndDate.toLocaleDateString("da-DK")}.</p>
+      ${subscription.cancelUrl ? `<p><a href="${subscription.cancelUrl}">Se opsigelsesguide →</a></p>` : ""}
       <hr>
       <p style="color: #666; font-size: 12px;">
         Du modtager denne email fordi du har aktiveret påmindelser i Abonnement Kontrol.
         <a href="https://abonnementkontrol.dk/settings">Administrer indstillinger</a>
       </p>
     `,
-  })
+  });
 }
 
 export async function sendMonthlySummary(
   to: string,
   userName: string,
   summary: {
-    totalMonthly: number
-    upcomingCharges: Array<{ name: string; amount: number; date: Date }>
-    potentialSavings: number
-  }
+    totalMonthly: number;
+    upcomingCharges: Array<{ name: string; amount: number; date: Date }>;
+    potentialSavings: number;
+  },
 ) {
   await resend.emails.send({
-    from: 'Abonnement Kontrol <noreply@abonnementkontrol.dk>',
+    from: "Abonnement Kontrol <noreply@abonnementkontrol.dk>",
     to,
     subject: `📊 Din månedlige abonnementsoversigt`,
     html: `
@@ -602,33 +578,43 @@ export async function sendMonthlySummary(
       
       <h3>Kommende betalinger:</h3>
       <ul>
-        ${summary.upcomingCharges.map(c => `
-          <li>${c.name}: ${c.amount} kr (${c.date.toLocaleDateString('da-DK')})</li>
-        `).join('')}
+        ${summary.upcomingCharges
+          .map(
+            (c) => `
+          <li>${c.name}: ${c.amount} kr (${c.date.toLocaleDateString("da-DK")})</li>
+        `,
+          )
+          .join("")}
       </ul>
       
-      ${summary.potentialSavings > 0 ? `
+      ${
+        summary.potentialSavings > 0
+          ? `
         <p>💡 <strong>Du kan potentielt spare ${summary.potentialSavings} kr/md</strong> ved at skifte udbyder på nogle af dine abonnementer.</p>
         <p><a href="https://abonnementkontrol.dk/dashboard">Se anbefalinger →</a></p>
-      ` : ''}
+      `
+          : ""
+      }
       
       <hr>
       <p style="color: #666; font-size: 12px;">
         <a href="https://abonnementkontrol.dk/settings">Administrer email-indstillinger</a>
       </p>
     `,
-  })
+  });
 }
 ```
 
 ### Cron Job Setup
 
 **Option A: External cron service (recommended for MVP)**
+
 - Use cron-job.org (free)
 - Call API endpoint: `POST /api/cron/send-reminders`
 - Schedule: Daily at 09:00 CET
 
 **Option B: Coolify separate service**
+
 ```dockerfile
 # Dockerfile.cron
 FROM node:20-alpine
@@ -640,6 +626,7 @@ CMD ["node", "scripts/cron-runner.js"]
 ```
 
 ### Deliverables
+
 - [ ] Resend configured with verified domain
 - [ ] Welcome email sent on registration
 - [ ] Binding period reminder emails working
@@ -648,6 +635,7 @@ CMD ["node", "scripts/cron-runner.js"]
 - [ ] Cron job running reliably
 
 ### Definition of Done
+
 Users receive email reminders 7 days before binding periods end, and monthly summary emails.
 
 ---
@@ -659,16 +647,16 @@ Users receive email reminders 7 days before binding periods end, and monthly sum
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Build usage frequency selector | 1 hr | Add to subscription form/edit |
-| Create Årligt Spild calculator logic | 1 hr | Sum of rarely/never used subscriptions |
-| Build calculator results UI | 2 hr | Compelling visual, breakdown |
-| Create shareable image/card | 2 hr | Open Graph image generation |
-| Add social share buttons | 1 hr | Facebook, Twitter, LinkedIn, copy link |
-| Landing page design | 2 hr | Hero, features, CTA |
-| General UI polish | 2 hr | Loading states, error handling, animations |
-| Mobile responsiveness check | 1 hr | Test and fix all breakpoints |
+| Task                                 | Time | Details                                    |
+| ------------------------------------ | ---- | ------------------------------------------ |
+| Build usage frequency selector       | 1 hr | Add to subscription form/edit              |
+| Create Årligt Spild calculator logic | 1 hr | Sum of rarely/never used subscriptions     |
+| Build calculator results UI          | 2 hr | Compelling visual, breakdown               |
+| Create shareable image/card          | 2 hr | Open Graph image generation                |
+| Add social share buttons             | 1 hr | Facebook, Twitter, LinkedIn, copy link     |
+| Landing page design                  | 2 hr | Hero, features, CTA                        |
+| General UI polish                    | 2 hr | Loading states, error handling, animations |
+| Mobile responsiveness check          | 1 hr | Test and fix all breakpoints               |
 
 ### Årligt Spild Component
 
@@ -687,32 +675,32 @@ export function AarligtSpildCalculator({ subscriptions }: AarligtSpildProps) {
   const wastedSubscriptions = subscriptions.filter(
     s => s.usageFrequency === 'rarely' || s.usageFrequency === 'never'
   )
-  
+
   const monthlyWaste = wastedSubscriptions.reduce((sum, s) => {
-    const monthly = s.billingCycle === 'yearly' 
-      ? s.price / 12 
+    const monthly = s.billingCycle === 'yearly'
+      ? s.price / 12
       : s.billingCycle === 'quarterly'
         ? s.price / 3
         : s.price
     return sum + monthly
   }, 0)
-  
+
   const yearlyWaste = monthlyWaste * 12
-  
+
   return (
     <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-4">
         Dit årlige spild
       </h2>
-      
+
       <div className="text-6xl font-bold text-red-600 mb-2">
         {Math.round(yearlyWaste).toLocaleString('da-DK')} kr
       </div>
-      
+
       <p className="text-gray-600 mb-6">
         Du bruger {wastedSubscriptions.length} abonnementer sjældent eller aldrig
       </p>
-      
+
       <div className="space-y-2 mb-6">
         {wastedSubscriptions.map(s => (
           <div key={s.id} className="flex justify-between text-sm">
@@ -721,7 +709,7 @@ export function AarligtSpildCalculator({ subscriptions }: AarligtSpildProps) {
           </div>
         ))}
       </div>
-      
+
       <ShareButton yearlyWaste={yearlyWaste} />
     </div>
   )
@@ -737,7 +725,7 @@ import { ImageResponse } from 'next/og'
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const amount = searchParams.get('amount') || '0'
-  
+
   return new ImageResponse(
     (
       <div style={{
@@ -770,6 +758,7 @@ export async function GET(request: Request) {
 ```
 
 ### Deliverables
+
 - [ ] Usage frequency on all subscriptions
 - [ ] Årligt Spild calculator working
 - [ ] Shareable OG image generated
@@ -779,6 +768,7 @@ export async function GET(request: Request) {
 - [ ] Loading states and error handling
 
 ### Definition of Done
+
 User can see their annual waste, share it on social media with a generated image, and the app feels polished.
 
 ---
@@ -790,21 +780,22 @@ User can see their annual waste, share it on social media with a generated image
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
-| Manual testing - all flows | 2 hr | Registration, subscriptions, affiliates, guides |
-| Fix critical bugs | 2-3 hr | Based on testing |
-| Performance check | 1 hr | Lighthouse audit, fix issues |
-| Security review | 1 hr | Auth flows, data access, API protection |
-| Set up error monitoring | 30 min | Sentry or similar (free tier) |
-| Set up analytics | 30 min | Plausible, Umami, or Vercel Analytics |
-| Prepare launch content | 1.5 hr | Social posts, Product Hunt draft |
-| Final Coolify configuration | 1 hr | SSL check, backups, env review |
-| Write changelog/release notes | 30 min | For launch announcement |
+| Task                          | Time   | Details                                         |
+| ----------------------------- | ------ | ----------------------------------------------- |
+| Manual testing - all flows    | 2 hr   | Registration, subscriptions, affiliates, guides |
+| Fix critical bugs             | 2-3 hr | Based on testing                                |
+| Performance check             | 1 hr   | Lighthouse audit, fix issues                    |
+| Security review               | 1 hr   | Auth flows, data access, API protection         |
+| Set up error monitoring       | 30 min | Sentry or similar (free tier)                   |
+| Set up analytics              | 30 min | Plausible, Umami, or Vercel Analytics           |
+| Prepare launch content        | 1.5 hr | Social posts, Product Hunt draft                |
+| Final Coolify configuration   | 1 hr   | SSL check, backups, env review                  |
+| Write changelog/release notes | 30 min | For launch announcement                         |
 
 ### Testing Checklist
 
 **Authentication:**
+
 - [ ] Register with email
 - [ ] Register with Google
 - [ ] Login with email
@@ -814,6 +805,7 @@ User can see their annual waste, share it on social media with a generated image
 - [ ] Logout
 
 **Subscriptions:**
+
 - [ ] Create subscription (all fields)
 - [ ] Edit subscription
 - [ ] Delete subscription
@@ -822,18 +814,21 @@ User can see their annual waste, share it on social media with a generated image
 - [ ] Usage frequency rating
 
 **Dashboard:**
+
 - [ ] Total spend calculation correct
 - [ ] Category breakdown accurate
 - [ ] Empty state for new users
 - [ ] Årligt Spild calculation
 
 **Affiliates:**
+
 - [ ] Recommendations show for correct categories
 - [ ] Click tracking works
 - [ ] Affiliate links redirect correctly
 - [ ] Disclosure visible
 
 **Cancellation Guides:**
+
 - [ ] Search works
 - [ ] Filter by category works
 - [ ] Individual guide pages load
@@ -841,12 +836,14 @@ User can see their annual waste, share it on social media with a generated image
 - [ ] View count increments
 
 **Reminders:**
+
 - [ ] Settings save correctly
 - [ ] Binding reminder email received
 - [ ] Monthly summary email received
 - [ ] Unsubscribe works
 
 **General:**
+
 - [ ] Mobile responsive (test on real device)
 - [ ] Loading states appear
 - [ ] Error states handled gracefully
@@ -854,6 +851,7 @@ User can see their annual waste, share it on social media with a generated image
 - [ ] Meta tags present
 
 ### Deliverables
+
 - [ ] All critical bugs fixed
 - [ ] Performance score >80 on Lighthouse
 - [ ] Error monitoring active
@@ -861,6 +859,7 @@ User can see their annual waste, share it on social media with a generated image
 - [ ] Launch content ready
 
 ### Definition of Done
+
 App is stable, performant, and ready for public launch.
 
 ---
@@ -872,26 +871,26 @@ App is stable, performant, and ready for public launch.
 
 ### Tasks
 
-| Task | Time | Details |
-|------|------|---------|
+| Task                            | Time | Details                                      |
+| ------------------------------- | ---- | -------------------------------------------- |
 | Soft launch to personal network | 1 hr | Share with friends/family for final feedback |
-| Fix any last-minute issues | 2 hr | Based on soft launch feedback |
-| Public launch announcement | 2 hr | Social media, forums, communities |
-| Product Hunt submission | 1 hr | If desired |
-| Monitor and respond | 2 hr | Watch for errors, respond to feedback |
-| Document learnings | 1 hr | What to improve in V1.1 |
+| Fix any last-minute issues      | 2 hr | Based on soft launch feedback                |
+| Public launch announcement      | 2 hr | Social media, forums, communities            |
+| Product Hunt submission         | 1 hr | If desired                                   |
+| Monitor and respond             | 2 hr | Watch for errors, respond to feedback        |
+| Document learnings              | 1 hr | What to improve in V1.1                      |
 
 ### Launch Channels
 
-| Channel | Action | Expected Reach |
-|---------|--------|----------------|
-| LinkedIn | Personal post + company page | 500-2000 |
-| Twitter/X | Launch thread | 100-500 |
-| Reddit r/Denmark | Post (if allowed) | 500-2000 |
-| Facebook groups | Danish personal finance groups | 200-1000 |
-| Hacker News | Show HN post | Variable |
-| Product Hunt | Launch | Variable |
-| Personal email | Friends and family | 50-100 |
+| Channel          | Action                         | Expected Reach |
+| ---------------- | ------------------------------ | -------------- |
+| LinkedIn         | Personal post + company page   | 500-2000       |
+| Twitter/X        | Launch thread                  | 100-500        |
+| Reddit r/Denmark | Post (if allowed)              | 500-2000       |
+| Facebook groups  | Danish personal finance groups | 200-1000       |
+| Hacker News      | Show HN post                   | Variable       |
+| Product Hunt     | Launch                         | Variable       |
+| Personal email   | Friends and family             | 50-100         |
 
 ### Launch Day Monitoring
 
@@ -902,6 +901,7 @@ App is stable, performant, and ready for public launch.
 - [ ] Email (delivery rates)
 
 ### Deliverables
+
 - [ ] App publicly launched
 - [ ] Launch announced on all channels
 - [ ] Monitoring in place
@@ -909,6 +909,7 @@ App is stable, performant, and ready for public launch.
 - [ ] Feedback collected
 
 ### Definition of Done
+
 App is live, users are signing up, and no critical issues in first 48 hours.
 
 ---
@@ -918,55 +919,58 @@ App is live, users are signing up, and no critical issues in first 48 hours.
 After MVP launch, prioritize based on user feedback:
 
 ### V1.1 (Month 3-4)
-| Feature | Est. Hours |
-|---------|-----------|
-| Browser extension (Chrome) | 12-16 |
-| Betalingsservice PDF import | 8-10 |
-| Improved mobile experience | 4-6 |
+
+| Feature                     | Est. Hours |
+| --------------------------- | ---------- |
+| Browser extension (Chrome)  | 12-16      |
+| Betalingsservice PDF import | 8-10       |
+| Improved mobile experience  | 4-6        |
 
 ### V1.5 (Month 5-6)
-| Feature | Est. Hours |
-|---------|-----------|
-| Email scanning (Gmail OAuth) | 12-16 |
-| Family sharing | 10-14 |
-| Smart reminders | 6-8 |
-| Price tracking | 6-8 |
+
+| Feature                      | Est. Hours |
+| ---------------------------- | ---------- |
+| Email scanning (Gmail OAuth) | 12-16      |
+| Family sharing               | 10-14      |
+| Smart reminders              | 6-8        |
+| Price tracking               | 6-8        |
 
 ### V2.0 (Month 8+)
-| Feature | Est. Hours |
-|---------|-----------|
-| Premium subscription billing | 8-12 |
-| Expanded affiliate categories | 4-6 |
-| Annual "Subscription Audit" report | 6-8 |
-| Forbrugerrådet partnership | N/A (bizdev) |
+
+| Feature                            | Est. Hours   |
+| ---------------------------------- | ------------ |
+| Premium subscription billing       | 8-12         |
+| Expanded affiliate categories      | 4-6          |
+| Annual "Subscription Audit" report | 6-8          |
+| Forbrugerrådet partnership         | N/A (bizdev) |
 
 ---
 
 ## Risk Mitigation
 
-| Risk | Mitigation |
-|------|------------|
-| Affiliate approval delayed | Apply in Week 0, have backup manual tracking |
-| Coolify issues | Have Vercel as backup deployment option |
-| Email deliverability problems | Verify domain early, test thoroughly |
-| Provider data becomes outdated | Build community feedback mechanism |
-| Low initial traction | Focus on SEO for cancellation guides |
+| Risk                           | Mitigation                                   |
+| ------------------------------ | -------------------------------------------- |
+| Affiliate approval delayed     | Apply in Week 0, have backup manual tracking |
+| Coolify issues                 | Have Vercel as backup deployment option      |
+| Email deliverability problems  | Verify domain early, test thoroughly         |
+| Provider data becomes outdated | Build community feedback mechanism           |
+| Low initial traction           | Focus on SEO for cancellation guides         |
 
 ---
 
 ## Summary
 
-| Sprint | Focus | Hours | Cumulative |
-|--------|-------|-------|------------|
-| Week 0 | Setup | 2-3 | 2-3 |
-| Sprint 1 | Foundation | 10-12 | 12-15 |
-| Sprint 2 | Subscriptions | 10-12 | 22-27 |
-| Sprint 3 | Affiliates | 8-10 | 30-37 |
-| Sprint 4 | Cancellation Guides | 12-16 | 42-53 |
-| Sprint 5 | Reminders | 8-10 | 50-63 |
-| Sprint 6 | Årligt Spild & Polish | 8-10 | 58-73 |
-| Sprint 7 | Testing & Launch Prep | 8-10 | 66-83 |
-| Sprint 8 | Launch | 6-8 | 72-91 |
+| Sprint   | Focus                 | Hours | Cumulative |
+| -------- | --------------------- | ----- | ---------- |
+| Week 0   | Setup                 | 2-3   | 2-3        |
+| Sprint 1 | Foundation            | 10-12 | 12-15      |
+| Sprint 2 | Subscriptions         | 10-12 | 22-27      |
+| Sprint 3 | Affiliates            | 8-10  | 30-37      |
+| Sprint 4 | Cancellation Guides   | 12-16 | 42-53      |
+| Sprint 5 | Reminders             | 8-10  | 50-63      |
+| Sprint 6 | Årligt Spild & Polish | 8-10  | 58-73      |
+| Sprint 7 | Testing & Launch Prep | 8-10  | 66-83      |
+| Sprint 8 | Launch                | 6-8   | 72-91      |
 
 **Total: 72-91 hours**
 
@@ -975,4 +979,4 @@ At 20-25 hours/week: **3-4 weeks to launch**
 
 ---
 
-*Good luck! 🚀*
+_Good luck! 🚀_

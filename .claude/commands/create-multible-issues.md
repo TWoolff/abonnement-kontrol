@@ -5,6 +5,7 @@ Think harder and come up with a development-plan for the following PRD: $ARGUMEN
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -12,6 +13,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration
 
 **Key Decisions for PRD Planning:**
+
 - Break work into package-specific tasks when possible
 - UI components shared across apps should go in `packages/ui`
 - Consider dependencies between packages when ordering issues

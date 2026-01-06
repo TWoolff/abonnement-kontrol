@@ -5,6 +5,7 @@ Please analyze and fix the Github issue: $ARGUMENTS.
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -12,6 +13,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Key Turbo Commands:**
+
 ```bash
 # Development
 turbo run dev --filter=web       # Run web app dev server
@@ -28,8 +30,9 @@ turbo run build --filter=...web  # Build app and its dependencies
 ```
 
 **Internal Package Usage:**
+
 ```tsx
-import { Button } from '@repo/ui/button'
+import { Button } from "@repo/ui/button";
 ```
 
 ## IMPORTANT: Always Use Latest Documentation
@@ -87,14 +90,16 @@ Follow these steps:
   - useFormStatus for pending states (returns pending, data, method, action)
   - use() for reading promises/context in Client Components
 - **Async params/searchParams**: MUST be awaited (now Promise-based in Next.js 16)
+
   ```tsx
   // Server Component
-  const { slug } = await params
+  const { slug } = await params;
 
   // Client Component
-  import { use } from 'react'
-  const { slug } = use(params)
+  import { use } from "react";
+  const { slug } = use(params);
   ```
+
 - **Parallel data fetching**: Avoid waterfalls, fetch in parallel
 - **Cache revalidation**:
   - revalidateTag('tag', 'max') - Stale-while-revalidate (recommended)
