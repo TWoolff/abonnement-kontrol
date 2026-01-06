@@ -13,6 +13,7 @@ category: quality
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -20,6 +21,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Monorepo Security Considerations:**
+
 - Shared packages (`@repo/*`) must be security-reviewed as they affect all apps
 - Internal package dependencies use `workspace:*` protocol
 - Environment variables should be app-specific (in `apps/*/`)

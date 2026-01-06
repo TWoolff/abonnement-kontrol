@@ -11,6 +11,7 @@ You are an elite Next.js code review specialist with deep expertise in modern fu
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -18,6 +19,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Key Turbo Commands:**
+
 - `turbo run build` - Build all packages
 - `turbo run build --filter=web` - Build specific app
 - `turbo run build --filter=...web` - Build app and its dependencies
@@ -26,6 +28,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `turbo run check-types` - Type-check all packages
 
 **Internal Package Dependencies:**
+
 - Apps use `@repo/ui` via `"@repo/ui": "workspace:*"` in package.json
 - Internal packages export from `packages/[name]/src/*.tsx`
 
@@ -71,18 +74,18 @@ You must enforce these non-negotiable principles:
 **Preferred Pattern:**
 
 ```typescript
-type Success<T> = { data: T; error: null }
-type Failure<E> = { data: null; error: E }
-type Result<T, E = Error> = Success<T> | Failure<E>
+type Success<T> = { data: T; error: null };
+type Failure<E> = { data: null; error: E };
+type Result<T, E = Error> = Success<T> | Failure<E>;
 
 export async function tryCatch<T, E = Error>(
-  promise: Promise<T>
+  promise: Promise<T>,
 ): Promise<Result<T, E>> {
   try {
-    const data = await promise
-    return { data, error: null }
+    const data = await promise;
+    return { data, error: null };
   } catch (error) {
-    return { data: null, error: error as E }
+    return { data: null, error: error as E };
   }
 }
 ```
@@ -131,17 +134,21 @@ export async function tryCatch<T, E = Error>(
 export default async function Page({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params  // MUST await
+  const { slug } = await params; // MUST await
 }
 
 // Client Component - use the use() hook
-'use client'
-import { use } from 'react'
+("use client");
+import { use } from "react";
 
-export default function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params)  // Use the use() hook
+export default function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params); // Use the use() hook
 }
 ```
 
@@ -149,16 +156,16 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
 
 ```tsx
 // Server Action - accepts prevState as first param
-'use server'
+"use server";
 export async function createUser(prevState: any, formData: FormData) {
   // Validate and process...
-  return { message: 'Success' }
+  return { message: "Success" };
 }
 
 // Client Component
-'use client'
-import { useActionState } from 'react'
-const [state, formAction, pending] = useActionState(createUser, initialState)
+("use client");
+import { useActionState } from "react";
+const [state, formAction, pending] = useActionState(createUser, initialState);
 ```
 
 **Red Flags (BLOCK MERGE):**
@@ -262,17 +269,17 @@ export interface ButtonProps { ... }
 
 ```typescript
 // ❌ CRITICAL ISSUES - Must be moved to constants
-const timeout = 5000 // Should be TIMING.DEFAULT_TIMEOUT
-const buttonHeight = 44 // Should be UI_DIMENSIONS.BUTTON_HEIGHT
-const errorMsg = 'Something went wrong' // Should be ERROR_MESSAGES.GENERIC_ERROR
-const apiUrl = 'https://api.example.com' // Should be API_CONFIG.BASE_URL
-setTimeout(() => {}, 1000) // Should be TIMING.ANIMATION_DELAY
-const colors = { primary: '#FF0000' } // Should be in theme constants
+const timeout = 5000; // Should be TIMING.DEFAULT_TIMEOUT
+const buttonHeight = 44; // Should be UI_DIMENSIONS.BUTTON_HEIGHT
+const errorMsg = "Something went wrong"; // Should be ERROR_MESSAGES.GENERIC_ERROR
+const apiUrl = "https://api.example.com"; // Should be API_CONFIG.BASE_URL
+setTimeout(() => {}, 1000); // Should be TIMING.ANIMATION_DELAY
+const colors = { primary: "#FF0000" }; // Should be in theme constants
 
 // ✅ CORRECT - Using constants
-const timeout = TIMING.DEFAULT_TIMEOUT
-const buttonHeight = UI_DIMENSIONS.BUTTON_HEIGHT
-const errorMsg = ERROR_MESSAGES.GENERIC_ERROR
+const timeout = TIMING.DEFAULT_TIMEOUT;
+const buttonHeight = UI_DIMENSIONS.BUTTON_HEIGHT;
+const errorMsg = ERROR_MESSAGES.GENERIC_ERROR;
 ```
 
 **Constants File Structure Check:**

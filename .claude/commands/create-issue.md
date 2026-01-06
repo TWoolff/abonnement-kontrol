@@ -5,6 +5,7 @@ Think harder and come up with a development-plan for the following feature: $ARG
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -12,6 +13,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration
 
 **Key Decisions for Feature Planning:**
+
 - New UI components should go in `packages/ui` if shared, or `apps/[app]/components` if app-specific
 - Consider if the feature affects one app or multiple apps
 - Database/API code typically lives in `apps/web`

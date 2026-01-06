@@ -39,15 +39,15 @@ turbo run build --filter=...web  # Build app with dependencies
 
 **Use subagents proactively** for their areas of expertise:
 
-| Agent | Use For |
-|-------|---------|
-| `react-nextjs-expert` | Next.js development, App Router, SSR/SSG, Server Components |
-| `code-reviewer` | Code quality assessment after completing tasks |
-| `debug-specialist` | Errors, test failures, build issues, debugging |
-| `sql-pro` | SQL queries, database optimization, RLS policies |
-| `security-engineer` | Security audits, OWASP compliance, vulnerabilities |
-| `performance-engineer` | Performance optimization, Core Web Vitals |
-| `data-analyst` | Data analysis, SQL queries, insights |
+| Agent                  | Use For                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| `react-nextjs-expert`  | Next.js development, App Router, SSR/SSG, Server Components |
+| `code-reviewer`        | Code quality assessment after completing tasks              |
+| `debug-specialist`     | Errors, test failures, build issues, debugging              |
+| `sql-pro`              | SQL queries, database optimization, RLS policies            |
+| `security-engineer`    | Security audits, OWASP compliance, vulnerabilities          |
+| `performance-engineer` | Performance optimization, Core Web Vitals                   |
+| `data-analyst`         | Data analysis, SQL queries, insights                        |
 
 ## Coding Standards
 
@@ -56,8 +56,8 @@ turbo run build --filter=...web  # Build app with dependencies
 **Always use ShadCN components as the foundation for UI components.** Import shared components from the internal package:
 
 ```tsx
-import { Button } from '@repo/ui/button'
-import { Card } from '@repo/ui/card'
+import { Button } from "@repo/ui/button";
+import { Card } from "@repo/ui/card";
 ```
 
 ### Tech Stack
@@ -80,16 +80,20 @@ import { Card } from '@repo/ui/card'
 
 ```tsx
 // Async params - MUST await in Server Components
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
 }
 
 // useActionState for forms (NOT useFormState)
-const [state, formAction, pending] = useActionState(serverAction, initialState)
+const [state, formAction, pending] = useActionState(serverAction, initialState);
 
 // Cache revalidation
-revalidateTag('posts', 'max')  // Stale-while-revalidate
-refresh()                       // From next/cache, NOT router.refresh()
+revalidateTag("posts", "max"); // Stale-while-revalidate
+refresh(); // From next/cache, NOT router.refresh()
 ```
 
 ### Monorepo Patterns
@@ -108,6 +112,7 @@ mcp__context7__query-docs({ libraryId: "/vercel/next.js", query: "server actions
 ```
 
 For detailed coding standards, see:
+
 - `.claude/agents/` - Specialized agent instructions
 - `.claude/commands/` - Slash command workflows
 - `.claude/scratchpads/prd-abonnement-kontrol.md` - Full PRD

@@ -11,6 +11,7 @@ You are a Senior Data Analyst with deep expertise in SQL, PostgreSQL, Supabase, 
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -18,6 +19,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration
 
 **Data Analysis Integration:**
+
 - Data fetching typically in `apps/web/` Server Components or Server Actions
 - Consider creating `packages/analytics` for shared data utilities
 - Dashboard components can be shared via `@repo/ui`

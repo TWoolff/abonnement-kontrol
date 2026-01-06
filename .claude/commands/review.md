@@ -7,6 +7,7 @@ You are a Next.js code reviewer. Review the provided Pull Request code with the 
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -14,6 +15,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration (`@repo/typescript-config`)
 
 **Key Turbo Commands:**
+
 ```bash
 turbo run check-types    # Type-check all packages
 turbo run lint           # Lint all packages
@@ -21,8 +23,9 @@ turbo run build          # Build all packages
 ```
 
 **Internal Package Usage:**
+
 ```tsx
-import { Button } from '@repo/ui/button'
+import { Button } from "@repo/ui/button";
 ```
 
 ## IMPORTANT: Always Use Latest Documentation
@@ -75,18 +78,18 @@ Use the Task tool to launch these agents proactively when their expertise matche
 Check if error handling follows these preferred pattern:
 
 ```typescript
-type Success<T> = { data: T; error: null }
-type Failure<E> = { data: null; error: E }
-type Result<T, E = Error> = Success<T> | Failure<E>
+type Success<T> = { data: T; error: null };
+type Failure<E> = { data: null; error: E };
+type Result<T, E = Error> = Success<T> | Failure<E>;
 
 export async function tryCatch<T, E = Error>(
-  promise: Promise<T>
+  promise: Promise<T>,
 ): Promise<Result<T, E>> {
   try {
-    const data = await promise
-    return { data, error: null }
+    const data = await promise;
+    return { data, error: null };
   } catch (error) {
-    return { data: null, error: error as E }
+    return { data: null, error: error as E };
   }
 }
 ```
@@ -131,17 +134,21 @@ export async function tryCatch<T, E = Error>(
 export default async function Page({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params  // MUST await
+  const { slug } = await params; // MUST await
 }
 
 // Client Component - use the use() hook
-'use client'
-import { use } from 'react'
+("use client");
+import { use } from "react";
 
-export default function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params)  // Use the use() hook
+export default function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params); // Use the use() hook
 }
 ```
 
@@ -149,15 +156,15 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
 
 ```tsx
 // Server Action - accepts prevState as first param
-'use server'
+"use server";
 export async function createUser(prevState: any, formData: FormData) {
-  return { message: 'Success' }
+  return { message: "Success" };
 }
 
 // Client Component
-'use client'
-import { useActionState } from 'react'
-const [state, formAction, pending] = useActionState(createUser, initialState)
+("use client");
+import { useActionState } from "react";
+const [state, formAction, pending] = useActionState(createUser, initialState);
 ```
 
 **Red Flags:**
@@ -253,10 +260,10 @@ const [state, formAction, pending] = useActionState(createUser, initialState)
 
 ```tsx
 // ✅ CORRECT - Import from internal package
-import { Button } from '@repo/ui/button'
+import { Button } from "@repo/ui/button";
 
 // ❌ WRONG - Relative import across packages
-import { Button } from '../../../packages/ui/src/button'
+import { Button } from "../../../packages/ui/src/button";
 ```
 
 ### 8. Constants & Code Quality (CRITICAL)
@@ -293,10 +300,10 @@ import { Button } from '../../../packages/ui/src/button'
 
 ```tsx
 // constants.ts
-export const BUTTON_CLASSES = 'px-4 py-2 bg-blue-500' as const
+export const BUTTON_CLASSES = "px-4 py-2 bg-blue-500" as const;
 
 // component.tsx
-;<button className={BUTTON_CLASSES}>Click me</button>
+<button className={BUTTON_CLASSES}>Click me</button>;
 ```
 
 **Why?**

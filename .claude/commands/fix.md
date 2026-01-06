@@ -5,6 +5,7 @@ Please fix all found issues and recommendations.
 This is a **Turborepo monorepo** with pnpm workspaces:
 
 **Structure:**
+
 - `apps/web` - Main Next.js 16.1+ application (port 3000)
 - `apps/docs` - Documentation Next.js application (port 3001)
 - `packages/ui` - Shared UI components (`@repo/ui`)
@@ -12,6 +13,7 @@ This is a **Turborepo monorepo** with pnpm workspaces:
 - `packages/typescript-config` - Shared TypeScript configuration
 
 **Fix Commands:**
+
 ```bash
 # Run all quality checks
 turbo run check-types    # Type-check all packages
@@ -27,6 +29,7 @@ pnpm format
 ```
 
 When fixing issues:
+
 1. Identify which package(s) the issue affects
 2. Use appropriate turbo filter commands
 3. Ensure fixes don't break other packages
